@@ -466,7 +466,7 @@ func (m *Manager) operation(ctx context.Context, t *tab, r ipc.Request) (any, er
 			if r.Command == "upload" {
 				file, err := m.cfg.Upload(a["file"])
 				if err != nil {
-					return nil, ipc.Fail("FILE_DENIED", "File must be within an allowed upload directory.", false)
+					return nil, ipc.Fail("FILE_DENIED", "File must exist and be a regular file.", false)
 				}
 				_, err = cdp.Call(ctx, s, dom.SetFileInputFiles, dom.SetFileInputFilesParams{BackendNodeID: id, Files: []string{file}})
 				return nil, err

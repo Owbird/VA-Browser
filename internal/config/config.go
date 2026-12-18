@@ -13,7 +13,7 @@ import (
 type Config struct {
 	Endpoint, ActivePortFile string
 	Evaluate                 bool
-	Hosts, UploadRoots       []string
+	Hosts                    []string
 	MaxTimeout               time.Duration
 }
 
@@ -27,7 +27,7 @@ func Load() Config {
 	if endpoint == "" {
 		endpoint = "127.0.0.1:9222"
 	}
-	c := Config{Endpoint: endpoint, ActivePortFile: file, Evaluate: os.Getenv("VA_BROWSER_EVALUATE") == "1", Hosts: strings.Fields(os.Getenv("VA_BROWSER_HOSTS")), UploadRoots: strings.Fields(os.Getenv("VA_BROWSER_UPLOAD_ROOTS")), MaxTimeout: 2 * time.Minute}
+	c := Config{Endpoint: endpoint, ActivePortFile: file, Evaluate: os.Getenv("VA_BROWSER_EVALUATE") == "1", Hosts: strings.Fields(os.Getenv("VA_BROWSER_HOSTS")), MaxTimeout: 2 * time.Minute}
 	if d, e := time.ParseDuration(os.Getenv("VA_BROWSER_MAX_TIMEOUT")); e == nil && d > 0 {
 		c.MaxTimeout = d
 	}
@@ -89,18 +89,12 @@ func (c Config) Upload(path string) (string, error) {
 	if e != nil {
 		return "", e
 	}
-	for _, root := range c.UploadRoots {
-		root, e = filepath.EvalSymlinks(root)
-		if e != nil {
-			continue
-		}
-		rel, e := filepath.Rel(root, abs)
-		if e == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
-			st, e := os.Stat(abs)
-			if e == nil && st.Mode().IsRegular() {
-				return abs, nil
-			}
-		}
+	st, e := os.Stat(abs)
+	if e != nil {
+		return "", e
 	}
-	return "", fmt.Errorf("file outside configured upload roots")
+	if !st.Mode().IsRegular() {
+		return "", fmt.Errorf("not a regular file")
+	}
+	return abs, nil
 }

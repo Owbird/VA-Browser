@@ -51,7 +51,7 @@ The CLI returns exit code 0 on success, 1 on operation failure, 2 on invalid CLI
 
 Chrome's Accessibility.getFullAXTree provides computed names, roles, conditions, and backend DOM node identifiers. The snapshot code selects useful content and creates numeric references for supported interactive roles and headings. An optional CSS scope filters descendants. Each snapshot replaces its reference map. The daemon uses a monotonic reference counter across tabs so old references cannot be mistaken for recent references while the daemon is running.
 
-The daemon checks the document epoch and resolves the referenced backend DOM node through the current accessibility tree, validating its role and name. The target operation resolves that same backend node to a DOM object and checks connectivity before interaction. It uses CDP mouse and keyboard input for clicking and text insertion. File selection uses DOM.setFileInputFiles, subject to upload roots.
+The daemon checks the document epoch and resolves the referenced backend DOM node through the current accessibility tree, validating its role and name. The target operation resolves that same backend node to a DOM object and checks connectivity before interaction. It uses CDP mouse and keyboard input for clicking and text insertion. File selection uses DOM.setFileInputFiles, with regular-file validation.
 
 ## Security and limitations
 

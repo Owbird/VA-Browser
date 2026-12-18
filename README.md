@@ -63,7 +63,7 @@ va-browser press "$TAB" Enter
 va-browser scroll "$TAB" --direction down
 va-browser hover "$TAB" --ref e2
 va-browser select "$TAB" --ref e4 --value "US"
-va-browser upload "$TAB" --ref e5 --file /allowed/path/file.pdf
+va-browser upload "$TAB" --ref e5 --file /path/to/file.pdf
 va-browser evaluate "$TAB" 'document.title'
 va-browser tab close "$TAB"
 ```
@@ -92,7 +92,6 @@ The systemd unit reads optional `~/.config/va-browser/daemon.env`. Set variables
 | `VA_BROWSER_ACTIVE_PORT` | Chrome's default profile file | Explicit DevToolsActivePort path |
 | `VA_BROWSER_EVALUATE` | Disabled | Set to `1` to enable arbitrary JavaScript evaluation |
 | `VA_BROWSER_HOSTS` | Any HTTP/S host | Space-delimited exact host allowlist for explicit navigation |
-| `VA_BROWSER_UPLOAD_ROOTS` | None | Space-delimited absolute upload roots |
 | `VA_BROWSER_MAX_TIMEOUT` | `2m` | Maximum server operation timeout |
 
 An explicit endpoint disables default active-port file discovery. Specifying an active-port file alongside an endpoint takes precedence when readable. Upload paths are resolved through symlinks and must resolve to a regular file within a configured root.
