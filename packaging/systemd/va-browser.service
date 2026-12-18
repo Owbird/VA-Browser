@@ -1,0 +1,15 @@
+[Unit]
+Description=Virtual Army persistent Chrome browser daemon
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/va-browser daemon run
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+EnvironmentFile=-%h/.config/va-browser/daemon.env
+
+[Install]
+WantedBy=default.target
