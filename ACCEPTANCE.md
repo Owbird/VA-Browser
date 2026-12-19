@@ -14,13 +14,13 @@ Date: 2026-12-18. Fedora Linux desktop, KDE Wayland, user owbird (UID 1000), Lin
 | Screenshot | PASS – 13,119-byte PNG returned |
 | Independent CLI invocations | PASS – all retained generation 1 |
 | Repeated approval dialogs | PASS – user confirmed no additional dialog during independent invocations |
-| SSH session teardown | PASS – two independent Virtual Army SSH executions returned the same active daemon PID 358104 and attached CDP generation 1 after each session exited |
+| SSH session teardown | PASS – two independent SSH commands returned the same active daemon PID 358104 and attached CDP generation 1 after each session exited |
 | Dedicated tab closed | PASS – all 9 original target IDs preserved, test target removed |
 | Existing authenticated sessions | Existing tabs remained present and daemon performed only test-tab actions; session cookies were not inspected or modified |
 
-User service is enabled. User manager reports Linger=no. The daemon survived independent Virtual Army SSH sessions during the desktop login. Survival after the last desktop/SSH session exits has not been demonstrated.
+User service is enabled. User manager reports Linger=no. The daemon survived independent SSH sessions during the desktop login. Survival after the last desktop/SSH session exits has not been demonstrated.
 
-The final upgraded service was restarted (PID 365362), attached again, and verified to have retained all nine original Chrome page target IDs. The dedicated-tab acceptance was repeated successfully against the final installed executable, returning a 13,110-byte PNG. The client also succeeded with XDG_RUNTIME_DIR unset. A final Virtual Army SSH execution without XDG_RUNTIME_DIR returned active PID 365362 and generation 1; after that session ended, a local CLI invocation returned the same PID and generation. Socket mode was verified as 0600, owned by owbird.
+The final upgraded service was restarted (PID 365362), attached again, and verified to have retained all nine original Chrome page target IDs. The dedicated-tab acceptance was repeated successfully against the final installed executable, returning a 13,110-byte PNG. The client also succeeded with XDG_RUNTIME_DIR unset. A final SSH command without XDG_RUNTIME_DIR returned active PID 365362 and generation 1; after that session ended, a local CLI invocation returned the same PID and generation. Socket mode was verified as 0600, owned by owbird.
 
 ## Automated integration
 
@@ -28,4 +28,4 @@ A disposable headless Chrome profile and local HTTP test server passed attach, t
 
 ## SSH verification detail
 
-Localhost SSH authentication was unavailable. Virtual Army's configured Myaliate SSH connection succeeded without modifying Virtual Army, SSH configuration or authorization keys. No additional debugging approval was needed during the initial test's independent CLI calls.
+Localhost SSH authentication was unavailable. The configured remote SSH connection to Myaliate succeeded without changes to SSH configuration or authorization keys. No additional debugging approval was needed during the initial test's independent CLI calls.
