@@ -112,6 +112,6 @@ make linux-arm64
 
 The integration test starts headless Chrome using a temporary profile and a local HTTP server. It never targets the everyday profile. The separately invoked `scripts/acceptance.py` deliberately exercises the attached live daemon using a dedicated tab and closes that tab in a finally block.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for IPC, lifecycle and limitations, and [ACCEPTANCE.md](ACCEPTANCE.md) for results on Myaliate.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for IPC, lifecycle and limitations.
 
 Uninstall with `make service-uninstall` and `make uninstall`.
